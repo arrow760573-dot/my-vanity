@@ -53,14 +53,15 @@ module.exports = async (req, res) => {
 5. 環境限制與選購注意事項
 不得超過使用者指定的尺寸及預算。
 若無法符合條件，請明確說明。
-不要捏造實際商品、價格或購買連結。`;
+請使用 Google 搜尋台灣實際販售的家具，推薦最多三項符合需求的商品，提供商品名稱、價格、尺寸、推薦理由及商品頁面連結。若無法確認資訊，請明確標示，不得捏造。`;
 
     const r = await fetch(`${base}/${model.name}:generateContent`, {
       method: 'POST',
       headers,
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { maxOutputTokens: 2048 }
+tools: [{ google_search: {} }],
+generationConfig: { maxOutputTokens: 4096 }
       })
     });
 
