@@ -68,7 +68,7 @@ module.exports = async (req, res) => {
 
     if (!r.ok) {
       return res.status(r.status).json({
-        error: `Gemini 回傳 ${r.status}：${j.error?.status || '未知錯誤'}`
+        error: `Gemini 回傳 ${r.status}：${j.error?.message || '未知錯誤'}`
       });
     }
 
