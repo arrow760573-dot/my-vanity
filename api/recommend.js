@@ -35,7 +35,7 @@ module.exports = async (req, res) => {
       !/image|audio|tts|live|robotics|preview|experimental/i.test(m.name)
     );
 
-    const model = models.find(m => m.name === 'models/gemini-2.5-flash') || models[0];
+    const model = models.find(m => m.name === 'models/gemini-3.5-flash') || models[0];
 
     if (!model) {
       return res.status(404).json({ error: '找不到可用的 Flash 文字模型' });
